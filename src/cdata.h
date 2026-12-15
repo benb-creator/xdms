@@ -48,7 +48,10 @@
 		#define INLINE inline
 	#else
 		#ifdef __GNUC__
-			#define INLINE inline
+			/* static: with C99 and later (GCC 5+ default), a plain "inline"
+			   definition emits no external symbol, so non-inlined calls fail
+			   to link. The INLINE functions are only used in their own file. */
+			#define INLINE static inline
 		#else
 			#ifdef __SASC
 				#define INLINE __inline
